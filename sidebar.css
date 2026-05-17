@@ -1,0 +1,378 @@
+/* sidebar.css — PDF Bookmarker overlay styles */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* ── Root container ───────────────────────────────────────────────────────
+   The root sits at right:0. Inside it, toggle is always visible at the edge.
+   The panel expands to the LEFT of the toggle using flex row-reverse.
+────────────────────────────────────────────────────────────────────────── */
+#pdf-bookmarker-root {
+  position: fixed;
+  top: 120px;   /* default; overridden by JS drag */
+  right: 0;
+  z-index: 2147483647;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  display: flex;
+  flex-direction: row-reverse; /* toggle on the right, panel grows left */
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+/* ── Toggle tab ──────────────────────────────────────────────────────────── */
+#pbm-toggle {
+  pointer-events: all;
+  width: 36px;
+  height: 44px;
+  background: #1c1c1e;
+  border-radius: 8px 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a0a0a8;
+  transition: background 0.15s, color 0.15s;
+  box-shadow: -3px 2px 12px rgba(0,0,0,0.35);
+  flex-shrink: 0;
+  /* drag handle cursor when not hovering the click zone */
+  cursor: grab;
+  user-select: none;
+  touch-action: none; /* let JS own all touch gestures on this element */
+}
+
+#pbm-toggle:active {
+  cursor: grabbing;
+}
+
+#pbm-toggle:hover,
+#pbm-toggle.pbm-toggle--active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+#pbm-toggle svg {
+  width: 18px;
+  height: 18px;
+  pointer-events: none; /* don't interfere with drag */
+}
+
+/* ── Panel ───────────────────────────────────────────────────────────────── */
+#pbm-panel {
+  pointer-events: all;
+  width: 240px;
+  background: #1c1c1e;
+  color: #e5e5ea;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px 0 0 10px;
+  box-shadow: -4px 4px 24px rgba(0,0,0,0.5);
+  overflow: hidden;
+  max-height: calc(100vh - 160px);
+
+  /* Hidden: collapsed to zero width, invisible */
+  width: 0;
+  opacity: 0;
+  transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.18s ease;
+}
+
+#pbm-panel.pbm-panel--open {
+  width: 240px;
+  opacity: 1;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+#pbm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid #2c2c2e;
+  flex-shrink: 0;
+}
+
+#pbm-logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #f5f5f7;
+  letter-spacing: 0.01em;
+}
+
+#pbm-logo svg {
+  color: #2563eb;
+}
+
+#pbm-close {
+  background: none;
+  border: none;
+  color: #636366;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: color 0.12s, background 0.12s;
+}
+
+#pbm-close:hover {
+  color: #e5e5ea;
+  background: #2c2c2e;
+}
+
+/* ── Add section ─────────────────────────────────────────────────────────── */
+#pbm-add-section {
+  padding: 12px 14px;
+  border-bottom: 1px solid #2c2c2e;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+#pbm-title-input,
+#pbm-page-input {
+  background: #2c2c2e;
+  border: 1px solid #3a3a3c;
+  color: #e5e5ea;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#pbm-title-input::placeholder,
+#pbm-page-input::placeholder {
+  color: #48484a;
+}
+
+#pbm-title-input:focus,
+#pbm-page-input:focus {
+  border-color: #2563eb;
+}
+
+#pbm-page-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#pbm-page-row label {
+  font-size: 11.5px;
+  color: #636366;
+  font-weight: 500;
+  flex-shrink: 0;
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+#pbm-page-input {
+  width: 60px;
+  flex-shrink: 0;
+  padding: 7px 8px;
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+}
+
+/* Remove spinner arrows */
+#pbm-page-input::-webkit-inner-spin-button,
+#pbm-page-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+#pbm-add-btn {
+  flex: 1;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.02em;
+}
+
+#pbm-add-btn:hover {
+  background: #1d4ed8;
+}
+
+#pbm-add-btn:active {
+  transform: scale(0.96);
+}
+
+/* ── Bookmark list ────────────────────────────────────────────────────────── */
+#pbm-list-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3c transparent;
+}
+
+#pbm-list-container::-webkit-scrollbar {
+  width: 4px;
+}
+#pbm-list-container::-webkit-scrollbar-thumb {
+  background: #3a3a3c;
+  border-radius: 2px;
+}
+
+#pbm-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  gap: 10px;
+  color: #48484a;
+  text-align: center;
+  line-height: 1.5;
+}
+
+#pbm-empty-state p {
+  margin: 0;
+  font-size: 12px;
+}
+
+#pbm-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+
+.pbm-item {
+  display: flex;
+  align-items: center;
+  padding: 0 10px 0 14px;
+  gap: 4px;
+  border-bottom: 1px solid #2c2c2e;
+}
+
+.pbm-item:last-child {
+  border-bottom: none;
+}
+
+.pbm-jump {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: #e5e5ea;
+  cursor: pointer;
+  padding: 10px 4px 10px 0;
+  text-align: left;
+  border-radius: 4px;
+  transition: color 0.12s;
+  min-width: 0;
+}
+
+.pbm-jump:hover {
+  color: #ffffff;
+}
+
+.pbm-jump:hover .pbm-item-title {
+  color: #60a5fa;
+}
+
+.pbm-item-title {
+  font-size: 12.5px;
+  color: #c7c7cc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.12s;
+  flex: 1;
+  min-width: 0;
+}
+
+.pbm-item-page {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  color: #48484a;
+  flex-shrink: 0;
+  background: #2c2c2e;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+.pbm-jump:hover .pbm-item-page {
+  color: #636366;
+}
+
+.pbm-delete {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: #3a3a3c;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.12s, background 0.12s;
+}
+
+.pbm-delete:hover {
+  color: #ef4444;
+  background: #2c2c2e;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+#pbm-footer {
+  padding: 8px 14px;
+  border-top: 1px solid #2c2c2e;
+  flex-shrink: 0;
+  min-height: 28px;
+}
+
+#pbm-count {
+  font-size: 10.5px;
+  color: #48484a;
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
+@keyframes pbm-shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-5px); }
+  40%       { transform: translateX(5px); }
+  60%       { transform: translateX(-3px); }
+  80%       { transform: translateX(3px); }
+}
+
+.pbm-shake {
+  animation: pbm-shake 0.35s ease;
+  border-color: #ef4444 !important;
+}
+
+@keyframes pbm-flash-in {
+  0%   { background: #2c2c2e; }
+  30%  { background: #1e3a5f; }
+  100% { background: #1c1c1e; }
+}
+
+.pbm-flash {
+  animation: pbm-flash-in 0.5s ease;
+}
+
+/* Highlight the bookmark that was just jumped to */
+.pbm-jump.pbm-jumped .pbm-item-title {
+  color: #60a5fa;
+}
+.pbm-jump.pbm-jumped .pbm-item-page {
+  background: #1e3a5f;
+  color: #93c5fd;
+}

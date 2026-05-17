@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Bookmarker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 260px;
+      background: #1c1c1e;
+      color: #e5e5ea;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+    }
+
+    .popup-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid #2c2c2e;
+    }
+
+    .popup-header svg {
+      color: #2563eb;
+      flex-shrink: 0;
+    }
+
+    .popup-header h1 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f5f5f7;
+    }
+
+    .popup-header .version {
+      margin-left: auto;
+      font-size: 10px;
+      color: #48484a;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .status-section {
+      padding: 14px 16px;
+      border-bottom: 1px solid #2c2c2e;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .status-badge.pdf {
+      background: #1a3a1a;
+      color: #4ade80;
+    }
+
+    .status-badge.no-pdf {
+      background: #2c2c2e;
+      color: #636366;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .status-hint {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #48484a;
+      line-height: 1.5;
+    }
+
+    .pdf-list-section {
+      padding: 12px 16px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      color: #48484a;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 10px;
+    }
+
+    .pdf-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #2c2c2e;
+      gap: 8px;
+    }
+
+    .pdf-item:last-child {
+      border-bottom: none;
+    }
+
+    .pdf-name {
+      font-size: 12px;
+      color: #c7c7cc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pdf-count {
+      font-size: 10px;
+      font-family: 'DM Mono', monospace;
+      color: #2563eb;
+      background: #0f2040;
+      padding: 2px 6px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .empty-list {
+      font-size: 12px;
+      color: #48484a;
+      text-align: center;
+      padding: 16px 0 8px;
+    }
+
+    .popup-footer {
+      padding: 10px 16px;
+      border-top: 1px solid #2c2c2e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-tip {
+      font-size: 10.5px;
+      color: #48484a;
+      line-height: 1.4;
+    }
+
+    .footer-tip kbd {
+      font-family: 'DM Mono', monospace;
+      background: #2c2c2e;
+      border: 1px solid #3a3a3c;
+      border-radius: 3px;
+      padding: 1px 4px;
+      font-size: 9.5px;
+      color: #c7c7cc;
+    }
+  </style>
+</head>
+<body>
+  <div class="popup-header">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+      <path d="M5 5C5 3.89543 5.89543 3 7 3H17C18.1046 3 19 3.89543 19 5V21L12 17.5L5 21V5Z"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>PDF Bookmarker</h1>
+    <span class="version">v1.0</span>
+  </div>
+
+  <div class="status-section">
+    <span id="status-badge" class="status-badge no-pdf">
+      <span class="status-dot"></span>
+      <span id="status-text">Not a PDF page</span>
+    </span>
+    <p class="status-hint" id="status-hint">Open a PDF file in Edge to start bookmarking pages.</p>
+  </div>
+
+  <div class="pdf-list-section">
+    <div class="section-label">Bookmarked PDFs</div>
+    <div id="pdf-list"><div class="empty-list">No PDFs bookmarked yet.</div></div>
+  </div>
+
+  <div class="popup-footer">
+    <p class="footer-tip">Click the <kbd>⊞</kbd> tab on any PDF to open the bookmark panel.</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
